@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #D8BFD8;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* The start overlay to trigger music */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .container { position: relative; z-index: 1; width: 90%; max-width: 500px; }
+
+        h1 { font-size: 2.5rem; margin-bottom: 20px; }
+
+        .btn-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn { background-color: #D8BFD8; color: #000; }
+        #yesBtn:hover { transform: scale(1.1); box-shadow: 0 0 20px #D8BFD8; }
+
+        #noBtn {
+            background-color: #333;
+            color: #D8BFD8;
+            position: absolute; /* Allows it to jump around */
+        }
+
+        .photo-frame {
+            width: 250px;
+            border: 5px solid #D8BFD8;
+            border-radius: 20px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 0 30px rgba(216, 191, 216, 0.5);
+        }
+
+        .fade-in { animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .meme-gif { width: 150px; border-radius: 10px; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="initApp()">
+        <h1 style="color: #D8BFD8;">Click to open your gift, Des... 🎁</h1>
+    </div>
+
+    <iframe id="hozier" width="0" height="0" src="" frameborder="0" allow="autoplay"></iframe>
+
+    <div class="container" id="mainBody">
+        <h1 id="question">Des, will you be my Valentine?</h1>
+        <div class="btn-wrap">
+            <button id="yesBtn" onclick="showLove()">Yes</button>
+            <button id="noBtn" onmouseover="dodge()">No</button>
+        </div>
+        <img id="meme" class="meme-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpZ3R4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/K0AnEB7tLnFiM/giphy.gif">
+    </div>
+
+    <script>
+        function initApp() {
+            document.getElementById('overlay').style.display = 'none';
+            // Starts From Eden right at the high energy part
+            document.getElementById('hozier').src = "https://www.youtube.com/embed/cI0wUoCLnLk?autoplay=1&start=45";
+        }
+
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            const meme = document.getElementById('meme');
+            
+            // Randomly move button
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Show a funny meme when he tries to click No
+            meme.style.display = 'block';
+            document.getElementById('question').innerText = "Nice try, Des! Try again! 😂";
+        }
+
+        function showLove() {
+            const main = document.getElementById('mainBody');
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1 style="font-size: 3.5rem;">YAY! 🎉</h1>
+                    <p style="font-size: 1.5rem;">I love you more than I love my <b>fries</b>!</p>
+                    <img src="photo.jpg" class="photo-frame">
+                    <p style="font-size: 1.2rem;">(And you know I don't share my fries with anyone.)</p>
+                    <br>
+                    <h2 style="font-family: cursive;">Love, Samosa 🥟❤️</h2>
+                </div>
+            `;
+            // Add some background sparkle effect manually or with confetti
+            document.body.style.background = "radial-gradient(circle, #2b002b, #000)";
+        }
+    </script>
+</body>
+</html>
